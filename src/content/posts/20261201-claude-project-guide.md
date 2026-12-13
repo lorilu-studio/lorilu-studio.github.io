@@ -1,8 +1,8 @@
 ---
-title: "新版 Claude Project 操作指南"
+title: "Claude Projects 上手，先让它做好一件小事"
 author: "lorilu studio"
 pubDatetime: 2026-12-01T00:00:00-08:00
-description: "从升级旧项目到新建 Project，介绍如何用协调员派发 thread、配置云端环境，以及管理记忆、定时任务和用量。"
+description: "用一次竞品调研跑通新版 Claude Projects，顺手弄清任务怎么分、云端怎么配、用量怎么看，以及老项目怎么搬。"
 tags:
   - Claude
   - 工具教程
@@ -10,206 +10,133 @@ tags:
 
 _作者 lorilu studio_
 
-新版 Project 把「放资料的文件夹」变成「会自己分活、上云干活的团队」：你只跟协调员说话，它派 thread 去做。本文参考 Daojie Marketing 的操作指南，保留了原指南的案例和实测，并以「官方更新」标出原稿对照 Anthropic 文档时发现的差异。
+准备一次黑五活动，写广告文案、找素材、看竞品、修一个 bug，很容易就开了四个对话。四个窗口都得先听一遍品牌背景。等结果出来，你还得挨个翻回去，把有用的东西抄到一处。
 
-合并后的账号设置、Design 独立网址 12 月 14 日关闭的迁移步骤，见 `Document`。
+Anthropic 在 2026 年 9 月 17 日重做了 Projects，把这部分活交给了一个协调员。你在项目里交代事情，它可以拆成几条 thread 放到云上同时跑，做完再回来汇报。把电脑合上也行，跑在云上的任务会接着做。
 
-## 01 新版 Project 是什么
+这次拿竞品调研举例。先让 Claude 看一个竞品，存一份能用的笔记，再去看这件事花了多少额度。等这一条跑顺了，原指南里那种拆成 40 条 thread 的做法才有参考价值。
 
-2026 年 9 月 17 日 Anthropic 重做了 Project：thread 负责干活，协调员（coordinator）负责指挥。一个对话里交代一串相关的活，Claude 把它们同时放到云上跑，这些活共用同一套仓库、说明和记忆。
+## 先找到 Code 里的 Projects
 
-|                | 以前                                                                    | 现在                                                 |
-| -------------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
-| 谁当项目经理   | 你自己                                                                  | 协调员                                               |
-| 做法           | 开 4 个对话（文案、素材、竞品、修 bug），每个重新交代品牌，来回复制粘贴 | 你说一句「这四件事交给你」，它拆活、派给 4 条 thread |
-| 电脑关了       | 全部停下                                                                | 云上 thread 照常运行，做完回来汇报                   |
-| Project 的本质 | 放资料的文件夹                                                          | 会自己干活的团队                                     |
+网页打开 claude.ai/code，或者在桌面 App 左边点 **Code**。下面带 **Beta** 的 **Projects** 就是要找的入口，侧栏没看到可以先翻一下 **More**。Chat 和 Cowork 合并后的界面也能看到已有项目。在 Chat 或 Cowork 的 Projects 页点 **New project**，建出来的是经典项目。要用协调员和 thread，从 Code 入口新建。
 
-![新版 Project 与旧版的分工方式对照图](/images/20261201-claude-project-guide/01-project-overview.jpg)
+按原稿 12 月 1 日的记录，Pro、Max、Ultra、Team、Enterprise 都在公测范围内。个人套餐分批开放，More 里也没有入口的话，可以加入官方 waitlist。Team 和 Enterprise 需要组织 Owner 依次打开 **Cloud sessions**、**Chat and Cowork unified**、**Project coordinator**。
 
-## 02 谁能用、在哪里打开
+出门后也可以在手机 App 打开项目，看到哪条 thread 在等回复就直接回。终端版 Claude Code、VS Code 扩展和 JetBrains 插件当时还没有集成这项功能。
 
-**官方更新**：目前是公测，Pro、Max、Ultra、Team、Enterprise 套餐都已列入。Pro / Max / Ultra 分批开放，左边看不到 Projects 就是还没轮到你，可以加入官方 waitlist；Team 和 Enterprise 要组织的 Owner 先依次打开 Cloud sessions、Chat and Cowork unified、Project coordinator 三个开关。
+第一次进去就遇到 **Upgrade your projects** 的话，可以先看文末的[旧项目迁移](#旧项目迁移)，处理完再回来建新项目。
 
-- 网页版和桌面 App：左边点 Code，下面有 Projects（旁边写着 Beta）；侧边栏没有就点 More 菜单。
-- 合并后的 Chat / Cowork 里也能看到你留下的 Project。
-- 手机 App 可以打开 Project，看哪条 thread 在等你并直接回复。
-- 终端里的 Claude Code（命令行）、VS Code 扩展、JetBrains 插件都没有这个功能。
+## 哪些事值得单独建个项目
 
-> **官方更新**：在聊天或 Cowork 的 Projects 页面点 New project，建出来的是旧版（classic）项目，没有协调员和 thread。要建新版，请在 claude.ai/code 或桌面 App 的 Code 里操作。
+选题可以简单一点。下周还要继续做，手头的资料还用得上，顺便有几件能各自开工的活，这种就适合建 Project。比如运营一个广告 App 或 YouTube 频道，或者跟踪一批竞品。黑五活动本身有结束日期，但文案、素材、投放、邮件和竞品调研能同时推进，也适合放在一个项目里。每周一的广告周报可以定时跑，想细看时再点进某条 thread。
 
-## 03 旧项目：Upgrade 还是 Archive
+| 手头的事                         | 从哪里开始       |
+| -------------------------------- | ---------------- |
+| 改一张图或一段文案，做一次就结束 | 开个普通对话     |
+| 每一步都要用电脑上的文件         | 开本机会话       |
+| 到点重复一次，平时很少需要接着聊 | 建单独的定时任务 |
+| 有一套共用资料，活会持续冒出来   | 建一个 Project   |
 
-没建过旧 Project 的新用户可以直接跳到第 04 节。建过旧 Project 的人，第一次点进 Projects 会先弹出 Upgrade your projects：进去之前，旧项目要么升级，要么收起来。判断标准只有一个：这个项目下个月还会不会用？不会就 Archive。原指南中的团队有 91 个旧项目，最后只留下十几个。
-
-![旧项目选择 Upgrade 或 Archive 的流程图](/images/20261201-claude-project-guide/02-upgrade-or-archive.jpg)
-
-1. 鼠标停在某一行，右侧出现 Archive，点一下变灰，按钮变成 Unarchive。
-2. 做完的活动、测试用的、已结案的逐个点掉，右下角数字会下降。
-3. 还在用的点 Upgrade，后台慢慢升级，窗口可以直接关掉。
-4. 懒得挑：直接全部 Upgrade，以后再到设置里 Archive。
-
-两件必须知道的事：
-
-- Archive 后，Chat、合并后的 Cowork、Claude Code 三处都看不到，不只是这一页。
-- Archive 不是删除，点 Unarchive 就回来；真正删不回来的是设置里的 Delete。
-- 列表下灰字「Not available yet · Cowork tasks on this computer」不用紧张：以前在本机开始的 Cowork 任务会留在这台电脑上，不会搬到云上。
-
-### 升级后东西去了哪里
-
-官方帮助页称搬迁过程中什么都不会丢、不会删。以原指南中的「YouTube SEO writer」为例：
-
-| 以前             | 升级以后                                       |
-| ---------------- | ---------------------------------------------- |
-| 12 个项目文件    | 放进 Library                                   |
-| 1 个本机文件夹   | 连在 Library 里                                |
-| 项目说明         | 放进 Project settings → Memory                 |
-| 6 条记忆         | 变成 Memory files                              |
-| 88 个聊天        | 全部变成 thread，标成 Resolved，点开还能接着聊 |
-| 7 个 Cowork 任务 | 也变成 thread                                  |
-
-![升级前后的文件、项目说明、记忆、聊天和 Cowork 任务去向](/images/20261201-claude-project-guide/03-upgrade-migration.jpg)
-
-Library 是部门共享文件柜：你放进去的资料每条 thread 都能读，thread 做完的报告和文档也放在这里。
-
-> **官方更新**：官方文档写的升级规则是，升级会生成一个新项目，带着原来的说明、文件和记忆，`UPGRADE-NOTES.md` 里列出被跳过的内容；原来的旧项目被归档，可在它的页面点 Restore 恢复；共享的或已归档的项目不能升级；升级后在新项目里加的东西不会回写旧项目。新版项目被归档时，它的云端 thread 也一起归档，正在跑的会停，定时任务不再运行。
-
-## 04 什么事值得开一个 Project
-
-一句话原则：能拆开、会一直有新活的，交给 Project；就一件事的，开个对话就好。
-
-| 适合开 Project             | 例子                                             |
-| -------------------------- | ------------------------------------------------ |
-| 长期目标，活会一直冒出来   | 自己的广告 App、YouTube 频道                     |
-| 一件大事，能拆成几块同时做 | 黑五：文案、素材、广告策略、竞品、邮件一起跑     |
-| 要查很多资料               | 调查 40 个竞品，一个竞品一条 thread，最后汇总    |
-| 要定期检查                 | 每周一早上的广告周报，随时点进某条 thread 看进度 |
-
-| 不用开 Project                           | 改用                                    |
-| ---------------------------------------- | --------------------------------------- |
-| 一次就能做完的小事（改一张图、一段文案） | 普通对话                                |
-| 每一步都要用你电脑上的东西               | 本机会话                                |
-| 只是到点重复、不用来回聊                 | 单独的定时任务                          |
-| 要几个人一起管                           | 暂不支持，现在一个 Project 只属于一个人 |
+当时的 Project 只属于创建者。项目合并和跨项目移动 thread 都还没开放。
 
 ![适合与不适合使用 Project 的场景对照图](/images/20261201-claude-project-guide/04-when-to-use-projects.jpg)
 
-## 05 从零建一个 Project
+### 协调员和 thread 是怎么分工的
 
-原指南的例子是给广告 App「Creative OS」建 Project，像给一个产品配专属团队。
+协调员就是项目首页中间那个对话框。它可以自己回答，也可以派一条 thread 去做。原来得你自己开四个对话、交代四遍背景，现在可以跟协调员说「这四件事交给你」，让它安排四条 thread。项目说明、仓库和记忆会跟过去，每条 thread 也有自己的对话和记忆。它跑完会向协调员汇报，你想追问哪一条，可以直接点进去聊。
 
-1. Projects 页面右上角点 **New project**。
-2. **Name**：起个一看就懂的名字，例如 Creative OS APP。
-3. **Goal**：写这个项目要做成什么，可以直接语音说。
-4. **Context**：点加号，可加 GitHub 仓库、文件、文件夹、Google Drive 文件夹；没想好可跳过，之后在设置里补。
-5. 点 **Create project**。
+如果用过 Claude Code 的 subagent，可以这样理解。普通会话由你直接和 Claude 说话，subagent 是那次会话临时叫来做一条支线的，交完总结就结束。Project 的 thread 本身是一场完整的会话，项目还在就可以回去接着聊，也能在里面再用 subagent。
+
+![新版 Project 与旧版的分工方式对照图](/images/20261201-claude-project-guide/01-project-overview.jpg)
+
+## 建一个项目，先看一个竞品
+
+打开 **Projects → New project**。原指南给广告 App 建的项目叫 `Creative OS APP`。名字起得能认出来就好，值得多花一点时间的是 **Goal**。比如写「每周跟踪竞品广告，把值得参考的创意和原链接整理成笔记」，比只写「竞品分析」更容易判断做得怎么样。Goal 也可以直接语音输入。
+
+在 **Context** 点加号，可以加 GitHub 仓库、文件、本机文件夹或 Google Drive 文件夹。放几份大部分任务都会用到的资料就够了，暂时没想好可以先跳过。点 **Create project**，协调员就会打招呼并建议几条 thread。
 
 ![New project 表单及 Context 的四种添加方式](/images/20261201-claude-project-guide/05-new-project.jpg)
 
-建好后协调员会打招呼并建议几条 thread。第一句话建议先让它读你的旧资料，例如「我以前在 Code 里关于这个 App 聊过一个很长的对话，你先去读一下」，它会马上开一条 thread 去读。新项目会弹出一张卡片：最多 100 美金的初始用量（含自动设置）不计入你的额度，原指南里显示的有效期是 23 小时。
+想试试它能不能接上以前的工作，可以先说「我以前在 Code 里关于这个 App 聊过一个很长的对话，你先去读一下」。原指南里，协调员随即开了一条 thread 去读。也可以先试一个新任务。
 
-加资料的限制（官方）：在 claude.ai/code 或桌面 App 里上传，一次最多 1,000 个文件、2 GB，单个文件最大 480 MB；上传的文件夹和 Google Drive 文件夹合计最多 10 个；上传的是副本，本机改了要重新上传，遇到同名选 Replace。没有仓库也能用，thread 照样查资料、写文档，产出放在项目的 Context 页。
+> 先看一个竞品最近的广告，挑出一条值得参考的创意。把原链接和你的理由整理成一页笔记，放到这个项目里。
 
-### 项目首页的三样东西
-
-1. 中间的对话框是协调员：你所有的话都跟它说，它决定自己回答还是开 thread。
-2. 右边冒出来的是 thread：每条有自己的记忆，做完会汇报；你也可以点进任何一条跳过协调员直接对话。
-3. 一套共用的家当：右上角齿轮打开 Project settings，含项目说明、Memory、Library、GitHub 仓库、云端环境和已接好的 connectors，每条新 thread 自动带上。
+发完先看右边。**Working** 是正在跑，**Waiting on you** 多半有个问题等你处理，下面还能看到已经停下来的。碰到权限提示，点进那条 thread 回。只在协调员那里说「可以」，等待状态可能还在。后面要补说明、记忆、仓库、云端环境或已经接好的 connectors，从右上角齿轮进 **Project settings**。这些项目设置会带到新 thread 里。
 
 ![项目首页的协调员对话、侧栏和 thread 区域](/images/20261201-claude-project-guide/06-project-home.jpg)
 
-右侧看板：Waiting on you 是在等你回答，优先处理；Working 是正在干活；下面是已停下来的。权限提示要在那条 thread 里回答，在协调员对话里说「可以」不一定能解除等待。
+资料上传有几个具体限制。网页和桌面端单次最多 **1,000 个文件、合计 2 GB**，单个文件最多 **480 MB**。上传的文件夹和 Google Drive 文件夹合计最多 **10 个**。上传的是副本，本机改过后重新上传，同名时选 **Replace**。只做调研或写文档时，项目可以空着仓库，产出照样能在 **Context** 里找到。原指南用 **Library** 指项目里供各条 thread 共用的资料和产出。
 
-## 06 Project settings 逐页讲
+原指南的新项目弹过一张启动额度卡，最多 **100 美元**的初始用量（含自动设置）从这笔赠送额度里扣。截图里显示的有效期是 **23 小时**，在 **Usage** 里可以找 **Projects credit** 这一行。
 
-右上角齿轮打开，左边 5 页：General、Memory、Environment、Usage、Debug access（Environment 见下一节）。
+## 有两处设置值得先填
 
-### General：目标、模型、暂停
+先到 **General** 把 Goal 写成一个做完能检查的结果，再去 **Memory** 写几条项目约定。像「调研结论要附原链接」，每条 thread 都用得上。怎么跑某个仓库的测试，放回那个仓库的 `CLAUDE.md`，下次在同一个仓库开工时也找得到。
 
-- **Goal**：可以写得很长，写清要达到什么、做到什么程度算好，协调员每个决定都朝它走。
-- **Coordinator model / effort**：负责沟通和派活，原指南的测试账号默认 Opus 5.5 + Low。觉得它听不懂你，就把 effort 调到 Medium。
-- **Thread model / effort**：真正干活的 agent，原指南的测试账号默认 Opus 5.5 + Medium。官方文档写新项目 thread 默认是 Opus + high effort，以你设置里看到的为准。effort 越高越费额度，写文案、查资料可调低。
-- **Auto-continue when usage limits reset**：打开则额度重置后自动接着干；怕它吃掉下一周期额度就关掉。
+**Project instructions** 最多写 **16,000 个字符**，协调员和每条新 thread 都会收到。写清项目要做成什么、做完怎么自查、哪些动作要先问你。原稿里有一句可以直接抄进去。
 
-![General 设置中的 Goal、模型、effort 和项目控制按钮](/images/20261201-claude-project-guide/07-general-settings.jpg)
+> If you can't reach something you need, say exactly what's missing in your first message and stop. Don't substitute, mock, or guess.
+>
+> 缺什么，第一句话就说清楚，然后停下来。别拿别的东西顶替，也别编造或猜测。
 
-| 按钮                  | 做什么                                             | 能否撤回                                         |
-| --------------------- | -------------------------------------------------- | ------------------------------------------------ |
-| Pause project         | 所有在跑的 thread 一起停，不开新的，定时任务也不跑 | 点 Resume 继续                                   |
-| Restart Claude        | 重启协调员，进行中的那一轮会被打断                 | 可以                                             |
-| Archive project       | 从侧边栏消失，thread 和定时任务都停                | 在 Projects 页点 Unarchive                       |
-| Delete（Danger zone） | 连同 thread、记忆、文件全部删掉                    | 删了回不来（已推到 GitHub 的代码和 PR 不受影响） |
+新项目刚开时，还可以让它先把计划发过来，确认后最多开 **2–3 条 thread**。发布、发信、花钱、删除和改权限提前问。说明改完以后，新开的 thread 会用上新版本。升级来的老项目会带着原有说明，可以顺手把要达成的结果提炼成 General 里的 Goal。
 
-建议：不用的先 Archive，别急着删。
-
-> **官方更新**：官方设置参考把 Restart Claude 和 Pause 放在 Advanced 页，Archive 和 Delete 放在项目侧栏菜单里，原指南的截图里它们在 General 页，说明界面在变，以你账号里看到的为准。Continue threads automatically when usage limits reset 在 General 页，默认开启，续跑的活算进下一个用量窗口。Pause 会同时打断协调员和所有在跑的 thread，并阻止新 thread 和定时任务，点 Resume 后继续。
-
-### Memory：员工手册 + 它自己的笔记
-
-- **Project instructions**：发给每条新 thread 和协调员，最多 16,000 个字符。官方建议写：项目是做什么的；thread 做完怎么自查；哪些事必须先问你。
-- 特别推荐抄进去的一句：
-
-  > If you can't reach something you need, say exactly what's missing in your first message and stop. Don't substitute, mock, or guess.（缺什么第一句话说清楚然后停下，不要顶替、编造或瞎猜。）
-
-- 升级过来的旧项目，原 instruction 原封不动放在这里，建议浓缩成更明确的 Goal 放到 General。
-- **Auto memory**：每条云上 thread 开工先读索引 `MEMORY.md`，需要时再翻其他 memory files。说「把这个记住」它就记下，说错了可让它忘掉，或在此页直接编辑、删除。
-- 改了说明只对新开的 thread 有效；和某个仓库有关的规矩（如怎么跑测试）写在该仓库的 `CLAUDE.md`，整个项目通用的才写在这里。thread 太长会自动压缩，真正不能忘的一定要写进记忆。
+云端 thread 开工会先读 `MEMORY.md`，需要时再翻别的记忆文件。可以直接说「把这件事记下来」，也可以在 Memory 页编辑、删除。长对话会自动压缩，之后还要用的资料尽量落到记忆里，正式产出存到该去的位置。
 
 ![Memory 设置中的项目说明、自动记忆和记忆文件](/images/20261201-claude-project-guide/08-memory-settings.jpg)
 
-### Usage：钱花在哪里
+### 模型怎么选，任务怎么停
 
-能看到项目总 token、协调员占比和每条 thread 的占比。协调员也在花额度（要读每条汇报再决定下一步）。Projects credit 那一行就是新项目的启动额度。
+General 里有两组模型和 effort，一组给协调员想方案、派活，一组给 thread 干活。原指南的账号显示协调员是 **Opus 5.5 + Low**，thread 是 **Opus 5.5 + Medium**。原稿引的官方设置参考写的是新项目 thread 默认 **Opus + high effort**，动手前看一下自己的界面。协调员漏掉了你的条件，可以试着把 effort 提到 Medium。只是写文案、查资料时，可以先用低一点的 effort，看看结果和用量。
 
-![Usage 页的项目用量、协调员占比和各 thread 用量](/images/20261201-claude-project-guide/09-usage-settings.jpg)
+![General 设置中的 Goal、模型、effort 和项目控制按钮](/images/20261201-claude-project-guide/07-general-settings.jpg)
 
-### Debug access：让另一个 Project 来帮忙查
+原指南的按钮在 General，原稿复核的官方设置参考把 **Restart Claude** 和 **Pause** 放在 **Advanced**，把 **Archive** 和 **Delete** 放在侧栏的项目菜单里。几个按钮长得差不多，点之前可以先看这个表。
 
-让另一个 Project 里的 Claude 只读本项目的对话和 thread，帮你排查问题，默认 7 天后失效，也可随时撤销（官方设置参考表里没有列这一页，内容来自原指南的账号截图）。用法：打开另一个项目，从地址栏复制链接，贴到 Project link，点 Add project。
+| 操作                  | 会发生什么                                                            | 怎么接着用               |
+| --------------------- | --------------------------------------------------------------------- | ------------------------ |
+| Pause project         | 立即打断协调员和正在跑的 thread，暂停期间也会拦住新 thread 和定时任务 | 点 Resume                |
+| Restart Claude        | 重启协调员，正在进行的那轮对话会被打断                                | 重启后可以继续聊         |
+| Archive project       | 项目从侧栏收起，云端 thread 一起归档，定时任务停下                    | 回 Projects 点 Unarchive |
+| Delete（Danger zone） | 删除项目、thread、记忆和文件。已推到 GitHub 的代码和 PR 仍在 GitHub   | 这是永久删除             |
+
+原指南的设置里还有一页 **Debug access**，当时的官方设置表里还没有这一项。如果一个项目出了问题，又想找另一个 Project 里的 Claude 帮忙看，把后者的项目链接从地址栏复制出来，在出问题的项目里填进 **Project link**，点 **Add project**。这样给的是只读访问，覆盖本项目的对话和 thread，默认 **7 天**到期，也可以提前收回。
 
 ![Debug access 页中的项目链接、授权期限和 Add project 按钮](/images/20261201-claude-project-guide/10-debug-access.jpg)
 
-## 07 Environment：仓库 + 云端环境
+## 云上的 thread，怎么拿到手边的东西
 
-每条 thread 都在云上一台单独的电脑里跑：好处是合上电脑照样干活，代价是看不到你电脑上的东西。官方原话：Cloud threads don't pick up anything from the Claude Code setup on your own machine（云上 thread 拿不到你本机 Claude Code 的任何设置）。所以 API key 这类存在本机、本来就不会传到 GitHub 的东西，云上也拿不到，要单独配。
+能一直跑的前提是 thread 有自己的云端环境。它是在另一台机器上跑，项目需要的依赖、API key 和本机 `.env` 得按云端环境重配。原稿引的官方说明是这句。
 
-### Project repositories（仓库）
+> Cloud threads don't pick up anything from the Claude Code setup on your own machine.
 
-点 Add，只选大部分活都要用的一两个仓库，其他的 thread 用到时会自己加。做的不是代码也没关系：没有仓库照样能查资料、写文档，产出会放进 Library。做营销、做内容的朋友可以跳过这一步。
+先在 **Environment → Project repositories** 点 **Add**，加大多数任务都会用到的一两个仓库。其他仓库等 thread 有需要再加。只做调研和内容的话，这一步可以跳过。
 
-### 配 Cloud environment（3 样东西）
+如果要连数据库、生成图片或跑项目脚本，再到 **Cloud environment** 下拉选 **Add cloud environment**。起个名字以后，先看这三项。
 
-在 Environment 页找到 Cloud environment，下拉选 Add cloud environment，起名字，然后设：
-
-1. **Network access（能上哪些网）**：默认 Trusted，只能上常用网站。原指南中的 App 要连 Meta 广告后台、数据库和多个 AI 服务，所以选了 Full。如果你只接一两个工具，别全开，只加用得到的网址。
-2. **Network secrets（放密钥的地方）**：存进去后连你自己也看不到（Values can't be viewed after saving），它要用时会自动带上。
-3. **Setup script（开工前的准备清单）**：每条 thread 都在全新的云上电脑里开工，什么都没装。原指南的示例只写了一行 `npm install`，把 App 要用的零件装好。
+| 设置            | 怎么填                                                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Network access  | 默认的 **Trusted** 只开放常用网站。接一两个服务时，加需要的地址就行。原指南的 App 同时要访问 Meta 广告后台、数据库和多个 AI 服务，示例里用了 **Full**。 |
+| Network secrets | API key 放这里，保存后值会隐藏，需要时由环境带给 thread。                                                                                               |
+| Setup script    | 写新环境启动时要做的事。原指南的 App 只需一行 `npm install` 装依赖。                                                                                    |
 
 ![云端环境三项设置示意图](/images/20261201-claude-project-guide/11-cloud-environment-guide.jpg)
 
+编辑环境的页面下面还有一个 **Environment variables**，看起来也能填 key。原指南的团队第一次就填在了这里。使用这个环境的人能读到这些变量，密钥要填进上面的 **Network secrets**。
+
 ![Edit cloud environment 表单，展示网络访问、密钥、启动脚本和环境变量](/images/20261201-claude-project-guide/12-edit-cloud-environment.jpg)
 
-> ⚠️ **原指南记录的一个坑**：同一窗口下面还有 Environment variables，第一次他们把 key 直接填在这里。官方文档写的是用这个环境的人都能读到这些值（Anyone who uses the environment can read the values）。key 一定放 Network secrets，不要放 Environment variables。
+账号里启用的 skill、Project 设置里加的插件、仓库 `.claude/skills` 里的 skill 都可以在云端用。只装在本机的 skill，要在云端用就把它放进仓库，或者在账号里启用。
 
-### 一定要用你电脑上的东西怎么办
+### 几 GB 的素材都在本机，怎么办
 
-例如几个 G 的素材文件夹，传上去不现实：在 Environment 页打开 Let Claude use your device，再把文件夹加进 Pre-approved folders。它只在需要时才用你这台电脑。
-
-> **官方更新**：官方的说法是让协调员把某条 thread 改到你的电脑上跑，通过 Remote Control 连接。这样的 thread 会带上项目说明，但不带记忆文件；Team 和 Enterprise 要 Owner 先打开 Remote Control。
+原指南用的是 **Environment → Let Claude use your device**，然后在 **Pre-approved folders** 里加素材目录，等 thread 需要时再用这台电脑。原稿复核的官方做法是请协调员把指定的 thread 改到本机，通过 **Remote Control** 接上。这样会带着项目说明，记忆文件留在云端。Team 和 Enterprise 要先让 Owner 打开 Remote Control。
 
 ![Environment 设置中的云端环境、本机访问开关及预授权文件夹](/images/20261201-claude-project-guide/13-environment-settings.jpg)
 
-### 云上能用哪些 skill
+### 配完让它试一次
 
-1. 你账号里打开的 skill：开一次，每条 thread 都能用。
-2. Project 设置里加的插件。
-3. 放在仓库 `.claude/skills` 文件夹里的 skill。
-
-只装在你本机的 skill，云上看不到。要在云上用，就放进仓库或在账号里打开。
-
-### 不会配？直接问这个 Project
-
-协调员会单独开一条 thread 一步步教你，哪一步不会就截图问它。原指南给的提问模板：
+要用哪些地址、该装什么，拿不准就把你要做的事先交代给协调员。它可以开一条 thread 一步步陪你配，遇到找不到的开关也可以截图追问。下面是原指南的提问模板。
 
 > 我想让这个 Project 在云端也能工作，帮我做图片和视频（会用到 Google 的 API 和 Higgsfield 的 API）。
 >
@@ -219,85 +146,68 @@ Library 是部门共享文件柜：你放进去的资料每条 thread 都能读�
 >
 > 配好以后，开一条 thread 帮我测试一下环境能不能用。不要把任何 key 的值显示出来。
 
-在原指南的实测中，测试 thread 发现数据库返回 402（流量用超了），这正是他们 App 前几天出问题的原因；接着说「把这个问题记住，然后修好，再测一遍」，它又开 thread 去修，还建了一个 Routine 等额度重置后再测一次。
+原指南就是在这一步发现的，数据库返回了 **402**，是流量额度用完了。这正是他们的 App 前几天出问题的原因。团队让协调员把问题记住，另开一条 thread 修完再测，还建了一个 **Routine**，等额度重置后再跑一次。
 
-## 08 日常使用：定时任务、额度与限制
+## 第一条跑完，去 Usage 看一眼
 
-### 定时任务与起步建议
+**Usage** 能看到项目总 token、协调员的占比和各条 thread 的占比。协调员读汇报、决定下一步也会花额度。先派一件小事的好处，是你能看清楚一次调研大概用多少，再决定要不要开下一批。原指南提到所有项目每天合计最多新建 **200 条** thread，这个数字在原稿核对的官方文档里没有找到，实际以 Projects 界面的提示为准。
 
-Routines（定时任务）：在对话里说「每周一早上帮我做什么」或「到哪一天再测一次」，它就建一个 Routine，到点自己开 thread 做，建好的都在 Overview 的 Routines 里。
+![Usage 页的项目用量、协调员占比和各 thread 用量](/images/20261201-claude-project-guide/09-usage-settings.jpg)
 
-刚开始用的建议（官方也这么建议）：开 thread 之前先把计划给我看，一次最多开 2–3 条；等我确认再开工；发布、发信、花钱、删除、改权限之前一定先问我。
+额度用完时，thread 可能显示 **Service is busy**。**Continue threads automatically when usage limits reset** 在原稿查到的 General 设置里默认开启，重置后接着跑，用量算进下一个窗口。想省下下一轮额度，可以在那条 thread 点 **Stop**，或者在 General 对整个项目关掉这项。
 
-### 额度规则
+空闲和已归档的项目平时不花额度。定时任务到点、盯着的 PR 出现 CI 失败或评审评论、额度恢复后的续跑，都可能让闲着的项目接着干。如果 PR 已经不需要它盯了，去那条 thread 让它停止跟踪。想安排每周一早上的广告周报，在协调员对话里说出时间和要做的事，建好的任务可以在 **Overview → Routines** 看到。
 
-1. 闲着不花钱：没有 thread 在跑也没有新消息时不花额度，Archive 的项目也不花。官方补充：定时任务、正在盯着的 pull request（CI 失败或有评审评论会唤醒 thread）、等额度重置的 thread，会把闲置项目重新叫醒；不想要就让那条 thread 别再盯 PR。
-2. 一天最多 200 条新 thread（所有项目加起来的硬上限；这是原指南的说法，官方 Projects 文档里没查到，以界面提示为准）。
-3. 老 thread 别乱叫醒：停了超过缓存有效期（原指南写的是一小时）再回去说话，它要把整条对话重新读一遍，比较费；新活宁可开新 thread。
-4. 额度用完会自己等：thread 显示 Service is busy，重置后接着干；不想占用下一周期额度就在那条 thread 里点 Stop，或在 General 里关掉 Continue threads automatically when usage limits reset（对整个项目生效）。
-5. 原指南的做法是，新项目先派一件小事，看一眼用量，再派一整批。
+还有两件事适合做长任务前看一下。云端 thread 在两次对话之间会休眠，偶尔恢复失败会从仓库重新拉一份，未提交的改动可能丢。做代码任务时可以让它分段提交。原指南还提到，超过缓存有效期再叫醒老 thread，整段对话可能要重读一次。原指南给的缓存时间是 **一小时**。新活和旧对话关系不大时，开一条新的就好。
 
-### Project 的 thread 与 Subagent 的区别
+## 旧项目迁移
 
-|                    | 谁是经理            | 帮手                                 | 用完以后         |
-| ------------------ | ------------------- | ------------------------------------ | ---------------- |
-| 普通会话           | 你自己              | 没有                                 | —                |
-| Subagent（子代理） | 那个会话里的 Claude | 临时分身，做一条小支线，交个总结就走 | 清空             |
-| Project 的 thread  | 协调员              | 一个个完整会话，都带着项目说明和记忆 | 项目不停就一直在 |
+如果首次打开 Projects 就看到 **Upgrade your projects**，可以用一个问题来分。「下个月我还会不会接着用这个项目？」会用的点 **Upgrade**，升级在后台跑，窗口可以关掉。已经做完的活动、测试和结案项目，鼠标移到那一行点 **Archive**，那行会变灰，按钮换成 **Unarchive**，右下角的数字也会下降。原指南的团队就是这么从 **91 个**项目留到十几个。手头活多的话，也可以先全部升级，之后在设置里慢慢归档。
 
-thread 里面照样可以再用 subagent，它们是一层套一层，不是谁替代谁。
+![旧项目选择 Upgrade 或 Archive 的流程图](/images/20261201-claude-project-guide/02-upgrade-or-archive.jpg)
 
-### 使用限制
+归档后，这个项目在 Chat、合并后的 Cowork 和 Claude Code 里都会收起来。想找回来还有 **Unarchive**，设置里的 **Delete** 是永久删除。看到列表下那句 `Not available yet · Cowork tasks on this computer`，说的是从本机启动的 Cowork 任务。这些任务留在那台电脑上。
 
-- 只能在网页、桌面 App 和手机 App 里用，终端里的 Claude Code、VS Code 扩展、JetBrains 插件没有。
-- 云上 thread 在两次对话之间会休眠，偶尔恢复不了，会从仓库重新拉一份，没提交的改动可能丢，长活记得让它边做边提交。
-- 一个 Project 现在只属于一个人，不能分享；thread 也只属于启动它的项目，不能挪到别的项目，两个项目不能合并。
+原指南用 **YouTube SEO writer** 演示了一次迁移，可以照着看自己的资料去了哪里。
 
-## 09 踩过的坑与检查表
+| 升级前           | 升级后                                      |
+| ---------------- | ------------------------------------------- |
+| 12 个项目文件    | 放进 Library                                |
+| 1 个本机文件夹   | 连在 Library 里                             |
+| 原项目说明       | 进到 Project settings 的 Memory             |
+| 6 条记忆         | 变成 Memory files                           |
+| 88 个聊天        | 变成标为 Resolved 的 thread，点开可以接着聊 |
+| 7 个 Cowork 任务 | 也变成 thread                               |
 
-### 原指南记录的 6 个坑
+![升级前后的文件、项目说明、记忆、聊天和 Cowork 任务去向](/images/20261201-claude-project-guide/03-upgrade-migration.jpg)
 
-1. 把 key 填进 Environment variables：用这个环境的人都能看到，要放 Network secrets。
-2. 以为云上能用电脑里的设置：不能，云上拿不到本机 Claude Code 设置和 `.env` 文件，要单独配。
-3. Network access 全开：只在确实需要时才开 Full；接一两个工具就只加用得到的网址。
-4. 以为 Archive 只是这一页消失：其实 Chat、Cowork、Claude Code 三处都看不到（可 Unarchive）。
-5. 一上来就开一堆 thread：多条并行更快花额度，协调员读汇报也在花，先 2–3 条。
-6. 只装在本机的 skill 云上用不了：放进仓库的 `.claude/skills`，或在账号里打开。
+升级会新建一个项目，带着原来的说明、文件和记忆。切过去先看一眼 `UPGRADE-NOTES.md`，里面会列出跳过的内容。老项目会被归档，可以回它的页面点 **Restore**。能升级的是自己持有、未共享也未归档的旧项目，升级后添加的东西只保存在新项目里。
 
-### 检查表
+## 从一份笔记做到一张看板
 
-- [ ] 旧项目：下个月不用的已 Archive，还在用的已 Upgrade
-- [ ] 这个 Project 对应一个会一直有新活的长期目标
-- [ ] Goal 写的是结果，不只是名字
-- [ ] Context 只放大部分活都要用的资料
-- [ ] Coordinator / Thread 的模型和 effort 已确认
-- [ ] Project instructions 写了：项目做什么、怎么自查、哪些事先问你
-- [ ] 抄了「缺什么就说清楚，然后停下来」那一句
-- [ ] 要上云的：Network access 只开需要的，key 放在 Network secrets
-- [ ] Setup script 写好了开工前要装的东西
-- [ ] 新项目先派一件小事，看过 Usage 再派一整批
-- [ ] Auto-continue 开还是关，想清楚了
-- [ ] Waiting on you 那一栏已经处理
-- [ ] 重要产出已存到正式的地方，不只留在 thread 里
-
-### 今天就能做的 4 步
-
-1. 打开 Projects，把下个月不会再用的旧项目全部 Archive，还在跑的点 Upgrade。
-2. 给你最长期的那件事建一个 Project，第一句话让它先读你的旧资料。
-3. 打开 Memory，写一份项目说明，把「缺什么就说清楚，然后停下来」抄进去。
-4. 要接 API 的，把 key 放进 Network secrets，先派一件小事，看一眼用量，再派一整批。
-
-别再把 Project 当成放资料的文件夹，把它当成项目经理：你说一句，它自己去分活、去盯进度。
-
-## 彩蛋：用 Artifacts 做竞品爆款雷达
-
-原指南展示了一个用最新的 Dashboard 配合 Claude Project 搭建的社交媒体竞品调研雷达。竞争对手一出爆款视频，雷达就把图片、视频拉到看板里，马上能让 AI 去学它是怎么做的。
+原指南最后有个例子。把 Claude Projects 和 Dashboard 搭在一起，用 Artifacts 做一张竞品看板。竞争对手出了爆款视频，图和视频进同一个看板，接着就能让 AI 拆解这个案例。先从一条广告做出来的一页笔记，后面可以按这条路慢慢加上定时检查。
 
 ![Claude Project 与 Dashboard 搭配使用的竞品调研雷达演示](/images/20261201-claude-project-guide/14-competitor-dashboard.jpg)
 
+### 开下一批 thread 前看一眼
+
+- [ ] 旧项目里还要用的已升级，其余的已归档
+- [ ] Project 对应一个会持续有新任务的目标
+- [ ] Goal 写清楚了想要的结果
+- [ ] Context 里只放了大部分任务会用到的资料
+- [ ] 已确认协调员和 thread 的模型与 effort
+- [ ] Project instructions 写清了任务、自查方式和需要确认的动作
+- [ ] 说明里有「缺什么就说清楚，然后停下来」
+- [ ] 云端只开放用得上的网址，API key 在 Network secrets 里
+- [ ] Setup script 能装好开工需要的依赖
+- [ ] 已经试过一个小任务，并在 Usage 看过用量
+- [ ] 已决定额度重置后是否让任务自动继续
+- [ ] Waiting on you 里的问题和权限请求已经处理
+- [ ] 重要产出已经存到正式位置，可以离开 thread 找到
+
 ## 参考资料
 
-本文参考 Daojie Marketing 的《新版 Claude Project 完整操作指南》，其中的操作案例、截图和实测数据来自原指南。2026 年 10 月核对时，新版 Projects 仍处于 Beta 阶段。原稿记录了 2026 年 12 月 1 日对 Anthropic 官方资料的复核，相关差异在文中标为「官方更新」。功能和入口以你账号中的界面为准。
+案例、截图和实测描述来自 Daojie Marketing 的《新版 Claude Project 完整操作指南》。那份指南在 2026 年 10 月核对时仍处于 Beta 阶段。本文沿用原稿 2026 年 12 月 1 日对照 Anthropic 文档的结果，具体入口和可用功能以你账号显示的界面为准。合并后的账号设置和 Design 独立网址 12 月 14 日关闭的迁移步骤，原稿指向 `Document`。
 
 ### Anthropic 官方资料
 
